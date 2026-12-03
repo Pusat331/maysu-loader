@@ -106,7 +106,7 @@ local W, H = 500, 400
 local win = Instance.new("Frame")
 win.Name = "Window"
 win.Size = UDim2.new(0, W, 0, H)
-win.Position = UDim2.new(0.5, -W/2, 0.5, -H/2)
+win.Position = UDim2.new(0, 10, 0, 10)
 win.BackgroundColor3 = BG
 win.BorderSizePixel = 0
 win.ClipsDescendants = true
@@ -565,7 +565,6 @@ UserInputService.InputBegan:Connect(function(input, gp)
     if input.KeyCode == guiKey then
         guiVisible = not guiVisible
         win.Visible = guiVisible
-        _G.MaysuVisible = guiVisible
     end
 end)
 
@@ -574,10 +573,8 @@ switchTab("farm")
 
 -- ══ AÇILIŞ ANİMASYONU ══
 win.Size = UDim2.new(0,W,0,0)
-win.Position = UDim2.new(0.5,-W/2,0.5,0)
 TweenService:Create(win, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
     Size = UDim2.new(0,W,0,H),
-    Position = UDim2.new(0.5,-W/2,0.5,-H/2),
 }):Play()
 
 -- ══ GAME LOOPS ══
