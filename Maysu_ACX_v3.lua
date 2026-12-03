@@ -1,13 +1,36 @@
 -- Maysu Loader v3.0 | Anime Crusaders X
 -- by Pusat331 | github.com/Pusat331/maysu-loader
 
+local function showError(err)
+    pcall(function()
+        local p = game:GetService("Players").LocalPlayer
+        local sg = Instance.new("ScreenGui")
+        sg.Parent = p.PlayerGui
+        local f = Instance.new("Frame")
+        f.Size = UDim2.new(0,400,0,80)
+        f.Position = UDim2.new(0,10,0,10)
+        f.BackgroundColor3 = Color3.fromRGB(150,0,0)
+        f.Parent = sg
+        local t = Instance.new("TextLabel")
+        t.Size = UDim2.new(1,0,1,0)
+        t.Text = "HATA: "..tostring(err)
+        t.TextColor3 = Color3.fromRGB(255,255,255)
+        t.TextSize = 11
+        t.Font = Enum.Font.Gotham
+        t.BackgroundTransparency = 1
+        t.TextWrapped = true
+        t.Parent = f
+    end)
+end
+
+local ok, err = pcall(function()
+
 repeat task.wait() until game:IsLoaded()
 
 local player = game:GetService("Players").LocalPlayer
 repeat task.wait() until player
 
 -- ══ DOUBLE RUN KORUMASI ══
-if _G.MaysuRunning then return end
 _G.MaysuRunning = true
 
 -- ══ SERVİSLER ══
@@ -662,3 +685,8 @@ end)
 
 setStatus("Idle", GREEN)
 print("[Maysu v3.0] Loaded for " .. player.Name)
+print("[Maysu v3.0] Window pos: " .. tostring(win.Position))
+print("[Maysu v3.0] SG parent: " .. tostring(sg.Parent))
+
+end) -- pcall sonu
+if not ok then showError(err) end
