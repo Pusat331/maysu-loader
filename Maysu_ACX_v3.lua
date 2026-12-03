@@ -589,15 +589,31 @@ end
 --  MAIN GUI CONSTRUCTION
 -- ════════════════════════════════════════════════════
 -- Remove old instance
-local existing = player.PlayerGui:FindFirstChild("MaysuLoader")
-if existing then existing:Destroy() end
+-- Remove old
+pcall(function()
+    local old = player.PlayerGui:FindFirstChild("MaysuLoader")
+    if old then old:Destroy() end
+end)
+pcall(function()
+    local old = game:GetService("CoreGui"):FindFirstChild("MaysuLoader")
+    if old then old:Destroy() end
+end)
 
-local ScreenGui = newInstance("ScreenGui", {
-    Name = "MaysuLoader",
-    ResetOnSpawn = false,
-    ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-    DisplayOrder = 999,
-}, player.PlayerGui)
+-- Try CoreGui first (Delta), fallback to PlayerGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "MaysuLoader"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.DisplayOrder = 999
+
+local guiParented = false
+pcall(function()
+    ScreenGui.Parent = game:GetService("CoreGui")
+    guiParented = true
+end)
+if not guiParented then
+    ScreenGui.Parent = player.PlayerGui
+end
 
 -- ── MAIN WINDOW ──────────────────────────────────────
 local W, H = 540, 420
